@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Learning Chatbot</title>
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" defer></script>
+<script src="app.js" type="module" defer></script>
+</head>
+<body>
+<aside id="sidebar">
+  <header>
+    <button id="newChatBtn" title="New chat">＋ New chat</button>
+    <button id="collapseBtn" title="Hide sidebar" aria-label="Hide sidebar">⟨</button>
+  </header>
+  <nav id="chatList" aria-label="Chat history"></nav>
+  <footer>
+    <button id="profilesBtn">⚙ Profiles</button>
+  </footer>
+</aside>
+
+<main id="main">
+  <header id="topbar">
+    <button id="expandBtn" aria-label="Show sidebar">☰</button>
+    <select id="profileSelect" aria-label="Profile"></select>
+    <button id="editProfileBtn" title="Edit current profile">✎</button>
+  </header>
+
+  <section id="messages" aria-live="polite"></section>
+
+  <form id="composer">
+    <textarea id="input" rows="1" placeholder="Send a message…  (Shift+Enter for newline)" autocomplete="off"></textarea>
+    <button id="sendBtn" type="submit">Send</button>
+    <button id="stopBtn" type="button" hidden>Stop</button>
+  </form>
+</main>
+
+<!-- Profile modal -->
+<dialog id="profileModal">
+  <form id="profileForm" method="dialog">
+    <h2 id="profileFormTitle">New profile</h2>
+    <label>Name <input name="name" required /></label>
+    <label>Model <input name="model" placeholder="gemma-4-31b-it" /></label>
+    <label>System prompt
+      <textarea name="systemPrompt" rows="5" placeholder="You are a helpful…"></textarea>
+    </label>
+    <div class="row">
+      <label>Temperature <input name="temperature" type="number" min="0" max="2" step="0.1" value="0.7" /></label>
+      <label>Top P <input name="topP" type="number" min="0" max="1" step="0.05" value="0.95" /></label>
+      <label>Max tokens <input name="maxOutputTokens" type="number" min="64" max="8192" value="2048" /></label>
+    </div>
+    <menu>
+      <button value="cancel" type="button" id="profileCancelBtn">Cancel</button>
+      <button value="delete" type="button" id="profileDeleteBtn" hidden>Delete</button>
+      <button value="save" type="submit" id="profileSaveBtn">Save</button>
+    </menu>
+  </form>
+</dialog>
+</body>
+</html>
